@@ -1,0 +1,32 @@
+# Introduction
+The stolpjakten application and server model has been available for a few years and while it works it would benefit from having a better defined, more [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) interface between application and server.
+This project is about prototyping such an interface.
+
+## High level use-case
+The API must allow for the following use-cases.
+### Account management
+* Register a stolpjakten user
+* Update a stolpjakten user
+* Delete a stolpjakten user
+### Authentication (Oauth2)
+We should use [Resource Owner Password Credentials](https://tools.ietf.org/html/rfc6749#section-1.3.3) grant flow and applications should only cache user tokens, not the user credentials.
+A user might be allowed to request specific scopes. The typical user would participate in finding poles, while a few other users might have other scope rights, ie for adding poles.
+* Obtain a token (aka login)
+* Revoke token(s) (aka logout)
+### Arrangements
+An arrangement or event is is typically a city or area that has it's own map(s) and poles. It may also contain courses or other attributes specific to this area.
+* Get list of arrangements
+* Get details of a specific arrangement
+* Add an arrangement
+* update an arrangement
+* delete an arrangement
+### Courses
+A course is an ordered selection of poles in a specific arrangement, and a participant will find, and register the poles in that order. On completion the time, and possibly other data is posted to the server to later be used in high score lists.
+* create course
+* update course
+* delete course
+* get course details
+* get list of courses
+
+
+
