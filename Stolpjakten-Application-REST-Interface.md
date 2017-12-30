@@ -44,8 +44,15 @@ A course is an ordered selection of poles in a specific arrangement, and a parti
 * list pending friend requests
 * approve pending request
 * decline pending friend request
+* Post global system message
+* Post arrangement system message
 * Post message to friend
 * get messages
+
+### Preferences
+Preferences control the experience of the application, such as language settings, mute specific pole types, visibility in highscore lists etc.
+* Post preferences
+* Get preferences
 
 
 
