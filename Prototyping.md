@@ -18,4 +18,13 @@ CREATE TABLE Humans (
 Enter dummy data (not using hashed password + salt at this point)
 ```sql
 insert into Humans set UserName="admin", Email="admin@stoljakten.se", Password="FFZ739", Salt=10;
+
+select * from Humans;
++----------+---------------------+----------+------+
+| UserName | Email               | Password | Salt |
++----------+---------------------+----------+------+
+| admin    | admin@stoljakten.se | FFZ739   |   10 |
++----------+---------------------+----------+------+
+1 row in set (0,00 sec)
+
 ```
