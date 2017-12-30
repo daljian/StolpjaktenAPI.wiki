@@ -28,3 +28,133 @@ select * from Humans;
 1 row in set (0,00 sec)
 
 ```
+### Java web service
+A netbeans guide (RESTful Web Services from Database) was used to create a sample endpoint for managing humans.
+A web.xml was created, like so
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <servlet>
+        <servlet-name>Jersey REST Service</servlet-name>
+        <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+        <!-- Register resources and providers under com.vogella.jersey.first package. -->
+        <init-param>
+            <param-name>jersey.config.server.provider.packages</param-name>
+            <param-value>se.stolpjakten.api.service.service</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Jersey REST Service</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping>    
+</web-app>
+```
+And some tests were performed to see that it worked, eg.
+**GET** one human
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/humans/admin HTTP/1.1
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+```
+```http
+HTTP/1.1 200 OK
+Server: GlassFish Server Open Source Edition  4.1.1
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.1  Java/Oracle Corporation/1.8)
+Content-Type: application/xml
+Date: Sat, 30 Dec 2017 22:11:10 GMT
+Content-Length: 174
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><humans><email>admin@stoljakten.se</email><password>FFZ739</password><salt>10</salt><userName>admin</userName></humans>
+```
+**POST**
+```http
+POST http://localhost:8080/stolpjaktenAPI/api/humans/ HTTP/1.1
+Content-Type: application/xml
+Content-Length: 138
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+<humans>
+   <email>admin2@stoljakten.se</email>
+   <password>FFZ740</password>
+   <salt>10</salt>
+   <userName>admin2</userName>
+</humans>
+```
+```http
+HTTP/1.1 204 No Content
+Server: GlassFish Server Open Source Edition  4.1.1
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.1  Java/Oracle Corporation/1.8)
+Date: Sat, 30 Dec 2017 22:31:49 GMT
+```
+**PUT**
+```http
+PUT http://localhost:8080/stolpjaktenAPI/api/humans/admin4 HTTP/1.1
+Content-Type: application/xml
+Content-Length: 138
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+<humans>
+   <email>admin4@stoljakten.se</email>
+   <password>FFZ838</password>
+   <salt>10</salt>
+   <userName>admin4</userName>
+</humans>
+```
+```http
+HTTP/1.1 204 No Content
+Server: GlassFish Server Open Source Edition  4.1.1
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.1  Java/Oracle Corporation/1.8)
+Date: Sat, 30 Dec 2017 22:33:06 GMT
+```
+**DELETE**
+```http
+DELETE http://localhost:8080/stolpjaktenAPI/api/humans/admin4 HTTP/1.1
+Content-Type: application/json
+Content-Length: 0
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+```
+```http
+HTTP/1.1 204 No Content
+Server: GlassFish Server Open Source Edition  4.1.1
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.1  Java/Oracle Corporation/1.8)
+Date: Sat, 30 Dec 2017 22:33:54 GMT
+```
+**GET** All humans
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/humans/ HTTP/1.1
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+```
+```http
+HTTP/1.1 200 OK
+Server: GlassFish Server Open Source Edition  4.1.1
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  4.1.1  Java/Oracle Corporation/1.8)
+Content-Type: application/xml
+Date: Sat, 30 Dec 2017 22:34:48 GMT
+Content-Length: 314
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><humanss><humans><email>admin@stoljakten.se</email><password>FFZ739</password><salt>10</salt><userName>admin</userName></humans><humans><email>admin2@stoljakten.se</email><password>FFZ740</password><salt>10</salt><userName>admin2</userName></humans></humanss>
+```
+**Note!** The above requests do not follow the REST interface guidelines, but are just here to document the progress of the prototyping work.
+
+
+
+
