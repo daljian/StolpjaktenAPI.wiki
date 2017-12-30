@@ -87,8 +87,17 @@ Caching of resources can be done on server and/or client level. To help caching 
 This is probably not needed, at least not as a boundry aspect - but maybe more so below business logic as a layer before DB.
 
 
-## Internal aspects
+### Internal aspects
 Internal aspects are aspects that are used internally, and may not be that useful in this project but mentioned here anyway. 
 
-### Logging aspects
+#### Logging aspects
 Logging advices could be made around specific areas in the code, for example around calling DB.
+
+## API conventions
+There are many best practices how to write RESTful APIs. This chapter lists which practices are adopted in this API. The content in this chapter has been collected from other resorces on the internet, listed below.
+* [RESTful API Designing guidelines — The best practices](https://hackernoon.com/restful-api-designing-guidelines-the-best-practices-60e1d954e7c9)
+
+### Terminologies
+* Resource is an object or representation of something, which has some associated data with it and there can be set of methods to operate on it. E.g. Animals, schools and employees are resources and delete, add, update are the operations to be performed on these resources.
+* Collections are set of resources, e.g Companies is the collection of Company resource.
+* URL (Uniform Resource Locator) is a path through which a resource can be located and some actions can be performed on it.
