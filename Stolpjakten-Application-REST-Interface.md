@@ -28,5 +28,17 @@ A course is an ordered selection of poles in a specific arrangement, and a parti
 * get course details
 * get list of courses
 
+### Score
+* Get arrangement global highscore
+* Get arrangement personal highscore
+* Post arrangement personal score
+* Get course global highscore
+* Get course personal highscore
+* post course personal score
+
+
+
+
+
 
 
