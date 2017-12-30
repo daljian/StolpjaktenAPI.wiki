@@ -105,6 +105,12 @@ There are many best practices how to write RESTful APIs. This chapter lists whic
 ### API endpoints
 The enpoints contains only the resources, and always in plural. To access a specific resource (and not a list of resources) the id of the resource is used. Let's illustrate by some examples.
 * Get a list of all arrangements
+
 `GET /arrangements`
 * Get arrangement with id 21
+
 `GET /arrangements/21`
+
+* Get course 1 on arrangement 21
+
+`GET /arrangements/21/courses/1`
