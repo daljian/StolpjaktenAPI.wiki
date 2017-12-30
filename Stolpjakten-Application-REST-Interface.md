@@ -59,7 +59,22 @@ Preferences control the experience of the application, such as language settings
 Previous chapter was about specific use cases, eg business logic. Besides the business logic other logic and aspects apply across all, or at least more than one functional area. These aspects can be strategies for logging, error handling, authentication etc.
 
 ### Boundry aspects
-Boundry aspects are applied to incoming requests before endpoint business logic and also applied to responses before sent back to API clients. These aspects can be developed following the [Chain Of Responsibility pattern](https://sourcemaking.com/design_patterns/chain_of_responsibility).
+Boundry aspects are applied to incoming requests before endpoint business logic and also applied to responses before sent back to API clients. These aspects can be developed following the [Chain Of Responsibility pattern](https://sourcemaking.com/design_patterns/chain_of_responsibility), if this API would be developed in java a candidate would be to use servlet filters. Each boundry aspect has the possibility to end the chain by returning a result or throwing an error, or continue the execution down the chain.
+
+#### Abuse aspect
+The purpose of this aspect is to block a defined set of abusing type of requests, could be stopping requests with too big content, to many concurrent requests from one ip etc.
+
+#### Authentication aspect
+The purpose of this aspect would be to keep track of which enpoints require what authentication mechanism, and where applicable resolve the token to a user and scopes and attach this information to the request.
+
+#### Authorization aspect
+Authorization aspect require authentication aspect to have executed earlier in the chain.
+It keeps track of which scopes are required for specific API actions. An API action is a combination of a HTTP verb and the enpoint. 
+eg. GET /arrangement/x and PUT /arrangement/x are different API actions for the same endpoint.
+
+#### Error response unification
+This aspect will not take part in request processing, but on response processing. If an error response is coming the responsibility of this aspect is to transform this to an error response that the API client expects. The error response should contain an instance specific identifier that can correlate this error with an error log. Therefore this response aspect will also log the original error response along with an identifier, and possibly also user before transforming end emitting the error response to the client. 
+
 
 
 
