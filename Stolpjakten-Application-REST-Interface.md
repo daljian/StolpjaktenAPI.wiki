@@ -80,6 +80,14 @@ This aspect will at least collect the response time, measured from the time requ
 Transactions per second, and concurrent requests can be calculated based on previous mentioned statistics. 
 Deviations in response times can be a good indicator of load level and help to adjust resources (eg CPU or memory) to the running instance(s).
 
+#### Client Caching aspect
+Caching of resources can be done on server and/or client level. To help caching in client the server could add a HTTP response header that states if the requested resource can be cached. I do not know best practices in this area, but mentioned here as a candidate.
+
+#### Server caching aspect
+This is probably not needed, at least not as a boundry aspect - but maybe more so below business logic as a layer before DB.
+
+
+
 
 
 
