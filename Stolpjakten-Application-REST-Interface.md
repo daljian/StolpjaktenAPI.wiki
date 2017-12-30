@@ -75,6 +75,11 @@ eg. GET /arrangement/x and PUT /arrangement/x are different API actions for the 
 #### Error response unification
 This aspect will not take part in request processing, but on response processing. If an error response is coming the responsibility of this aspect is to transform this to an error response that the API client expects. The error response should contain an instance specific identifier that can correlate this error with an error log. Therefore this response aspect will also log the original error response along with an identifier, and possibly also user before transforming end emitting the error response to the client. 
 
+#### Statistics aspect
+This aspect will at least collect the response time, measured from the time request comes in, to the time request goes out. It will not modify the request or response in any way. 
+Transactions per second, and concurrent requests can be calculated based on previous mentioned statistics. 
+Deviations in response times can be a good indicator of load level and help to adjust resources (eg CPU or memory) to the running instance(s).
+
 
 
 
