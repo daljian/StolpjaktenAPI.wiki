@@ -58,6 +58,9 @@ Preferences control the experience of the application, such as language settings
 ## Cross cutting concerns
 Previous chapter was about specific use cases, eg business logic. Besides the business logic other logic and aspects apply across all, or at least more than one functional area. These aspects can be strategies for logging, error handling, authentication etc.
 
+### Boundry aspects
+Boundry aspects are applied to incoming requests before endpoint business logic and also applied to responses before sent back to API clients. These aspects can be developed following the [Chain Of Responsibility pattern](https://sourcemaking.com/design_patterns/chain_of_responsibility).
+
 
 
 
