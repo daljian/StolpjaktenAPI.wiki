@@ -157,7 +157,8 @@ These status codes represent that the client has raised a faulty request.
 ### payload format
 JSON with camelCase field names.
 Fields that can contain collection elements should always come as collection even if collection is a single element. Example "poles" field contains only one pole but represented as a collection.
-`{  
+```json
+{  
   "poles":[  
     {  
       "name":"Stenen",
@@ -166,4 +167,5 @@ Fields that can contain collection elements should always come as collection eve
       "latitude":59.12423
     }
   ]
-}`
+}
+```
