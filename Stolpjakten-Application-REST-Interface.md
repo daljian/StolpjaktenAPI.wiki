@@ -153,3 +153,17 @@ These status codes represent that the client has raised a faulty request.
 **5xx (Server Error Category)**
 * **500 Internal Server Error** indicates that the request is valid, but the server is totally confused and the server is asked to serve some unexpected condition.
 * **503 Service Unavailable** indicates that the server is down or unavailable to receive and process the request.
+
+### payload format
+JSON with camelCase field names.
+Fields that can contain collection elements should always come as collection even if collection is a single element. Example "poles" field contains only one pole but represented as a collection.
+`{  
+  "poles":[  
+    {  
+      "name":"Stenen",
+      "number":1,
+      "longitude":3.12354,
+      "latitude":59.12423
+    }
+  ]
+}`
