@@ -8,6 +8,7 @@ The API must allow for the following use-cases.
 * Register a stolpjakten user
 * Update a stolpjakten user
 * Delete a stolpjakten user
+
 ### Authentication (Oauth2)
 We should use [Resource Owner Password Credentials](https://tools.ietf.org/html/rfc6749#section-1.3.3) grant flow and applications should only cache user tokens, not the user credentials.
 A user might be allowed to request specific scopes. The typical user would participate in finding poles, while a few other users might have other scope rights, ie for adding poles.
@@ -30,11 +31,21 @@ A course is an ordered selection of poles in a specific arrangement, and a parti
 
 ### Score
 * Get arrangement global highscore
+* Get arrangement friends highscore
 * Get arrangement personal highscore
 * Post arrangement personal score
 * Get course global highscore
+* Get course friends highscore
 * Get course personal highscore
 * post course personal score
+
+### Social
+* Post friend request
+* list pending friend requests
+* approve pending request
+* decline pending friend request
+* Post message to friend
+* get messages
 
 
 
