@@ -5,6 +5,7 @@ This project is about prototyping such an interface.
 ## High level use-case
 The API must allow for the following use-cases.
 ### Account management
+Account management is about creating, and maintaining a stolpjakten user. There is only one type of users "stolpjakten user", but different users might have access to different resources.
 * Register a stolpjakten user
 * Update a stolpjakten user
 * Delete a stolpjakten user
@@ -53,6 +54,11 @@ A course is an ordered selection of poles in a specific arrangement, and a parti
 Preferences control the experience of the application, such as language settings, mute specific pole types, visibility in highscore lists etc.
 * Post preferences
 * Get preferences
+
+## Cross cutting concerns
+Previous chapter was about specific use cases, eg business logic. Besides the business logic other logic and aspects apply across all, or at least more than one functional area. These aspects can be strategies for logging, error handling, authentication etc.
+
+
 
 
 
