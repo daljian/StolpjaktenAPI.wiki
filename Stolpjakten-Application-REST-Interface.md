@@ -169,3 +169,7 @@ Fields that can contain collection elements should always come as collection eve
   ]
 }
 ```
+If there are no poles, an empty collection must be returned (and not 404).
+
+### HTTP headers
+When POST is used to create a resource a 201 response SHOULD be returned containing a Location header pointing to the newly created resource, and if server generated fields exists the response SHOULD contain the created resource. Optionally, a 204 response can be generated with no content - but still with the Location header pointing to the newly created resource.
