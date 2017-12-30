@@ -87,13 +87,8 @@ Caching of resources can be done on server and/or client level. To help caching 
 This is probably not needed, at least not as a boundry aspect - but maybe more so below business logic as a layer before DB.
 
 
+## Internal aspects
+Internal aspects are aspects that are used internally, and may not be that useful in this project but mentioned here anyway. 
 
-
-
-
-
-
-
-
-
-
+### Logging aspects
+Logging advices could be made around specific areas in the code, for example around calling DB.
