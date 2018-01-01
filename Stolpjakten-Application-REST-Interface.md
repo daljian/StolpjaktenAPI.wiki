@@ -75,7 +75,8 @@ eg. GET /arrangement/x and PUT /arrangement/x are different API actions for the 
 #### Error response unification
 This aspect will not take part in request processing, but on response processing. If an unexpected (ie not defined in REST interface) error response is coming the responsibility of this aspect is to transform this to an error response that the API client expects. The error response should contain an instance specific identifier that can correlate this error with an error log. Therefore this response aspect will also log the original error response along with an identifier, and possibly also user before transforming end emitting the error response to the client. 
 If Jax-RS is used to implemenent REST interface this could be implemented using an ExceptionMapper, eg something similar to this.
-´´´java
+
+```java
 @Provider
 public class ErrorMapper implements ExceptionMapper<RuntimeException> {
 
@@ -89,7 +90,7 @@ public class ErrorMapper implements ExceptionMapper<RuntimeException> {
     }
     
 }
-´´´
+```
 
 #### Statistics aspect
 This aspect will at least collect the response time, measured from the time request comes in, to the time request goes out. It will not modify the request or response in any way. 
