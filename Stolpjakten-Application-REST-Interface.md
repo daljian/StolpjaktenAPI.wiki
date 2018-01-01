@@ -86,7 +86,7 @@ public class ErrorMapper implements ExceptionMapper<RuntimeException> {
         String identifier = "..";
         error.setIdentifier(identifier);
         logger.error("Unexpected exception: " + identifier, exception);
-        return Response.status(Response.Status.NOT_FOUND).entity(error).build();
+        return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(error).build();
     }
     
 }
