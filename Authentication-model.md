@@ -63,5 +63,29 @@ public class HumansFacadeREST extends AbstractFacade<Humans> {
     public Humans find(@PathParam("id") String id,
             @Context ContainerRequestContext context) {
 ```
+The actual authentication is handled by two ContainerRequestFilters:
+* BasicAuthenticationFilter
+* TokenAuthenticationFilter
+Both of these filters will authenticate the user, and create user principals and store that as SecurityContext (read-only) which is later available in the REST service.
+The Token filter will additionally also store to the SecurityContext which scopes are associated to the passed in token. This is what the authorization logic will look at.
+
+## Authorization details
+An anonymous request has no need for authorization (it could still need other protective mechanisms, such as DOS protection, captcha etc - but this is not covered here).
+
+**Beyond this point is NOT implemented and likely to change to some extent**
+
+Same way authentication is annotated there is another annotation for authorization which also carries the required scope for the particular API action. eg
+```java
+@Authorization(scope = "arr-admin")
+```
+One API action could require same scope, eg arr-admin which would mean arrangement admin - but two requests carry this scope could still be treated differently (one denided, one accepted). 
+For example; Joe Doe is admin for the arrangement "Florida", but not "San Francisco".
+One solution to this would be to have different scopes for arr-admins, eg sf-admin & florida-admin. 
+
+A second challenge is to give the authorization logic - which should be service agnostic - the needed information to tell if request should be authorized or not.
+Eg; arr/florida and arr/san-francisco carry arr id in URI, while other endpoints might carry similar information in payload (for example POST). 
+Potentially POST could be banned and instead PUT could be used - but that require API users to know (and implicitly create) the path parameters, ie /arr/**florida** and /arr/**san-fransisco**. 
+
+These type of problems might not be that common for the first iteration of the API - but good to keep in mind during the design.
 
 
