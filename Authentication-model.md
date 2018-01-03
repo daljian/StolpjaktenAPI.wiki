@@ -82,11 +82,13 @@ Same way authentication is annotated there is another annotation for authorizati
 @Authorization(scope = "arr-admin")
 ```
 One API action could require same scope, eg arr-admin which would mean arrangement admin - but two requests carry this scope could still be treated differently (one denided, one accepted). 
+
 For example; Joe Doe is admin for the arrangement "Florida", but not "San Francisco".
 One solution to this would be to have different scopes for arr-admins, eg sf-admin & florida-admin. 
 
-A second challenge is to give the authorization logic - which should be service agnostic - the needed information to tell if request should be authorized or not.
-Eg; arr/florida and arr/san-francisco carry arr id in URI, while other endpoints might carry similar information in payload (for example POST). 
+A second challenge is to give the authorization logic - which should be REST service agnostic - the needed information to decide if request should be authorized or not.
+
+Example; arr/florida and arr/san-francisco carry arr id in URI, while other endpoints might carry similar information in payload (for example POST). 
 Potentially POST could be banned and instead PUT could be used - but that require API users to know (and implicitly create) the path parameters, ie /arr/**florida** and /arr/**san-fransisco**. 
 
 These type of problems might not be that common for the first iteration of the API - but good to keep in mind during the design.
