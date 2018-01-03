@@ -16,6 +16,7 @@ For example these three actions will all require different authentication:
 * Get User Information
 
 While prototyping (JAX-RS) the REST actions (endpoint + HTTP Verb) have been annotated to indicate which authentication metod to use, examples:
+
 **Create User**
 
 This one requires no authentication.
