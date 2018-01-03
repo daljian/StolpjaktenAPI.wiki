@@ -88,4 +88,125 @@ Potentially POST could be banned and instead PUT could be used - but that requir
 
 These type of problems might not be that common for the first iteration of the API - but good to keep in mind during the design.
 
+## Sample requests
+### Create User
+```http
+POST http://localhost:8080/stolpjaktenAPI/api/humans/ HTTP/1.1
+Content-Type: application/json
+Content-Length: xxx
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
 
+ {
+      "email": "bosse@stoljakten.se",
+      "userName": "bosse",
+      "passWord" : "smygehuk123"
+   }
+
+
+HTTP/1.1 204 No Content
+Server: GlassFish Server Open Source Edition  5.0
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  5.0  Java/Oracle Corporation/1.8)
+
+```
+### Login
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/token HTTP/1.1
+Authorization: Basic Ym9zc2U6c215Z2VodWsxMjM=
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+HTTP/1.1 200 OK
+Server: GlassFish Server Open Source Edition  5.0
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  5.0  Java/Oracle Corporation/1.8)
+Content-Type: application/json
+Content-Length: 84
+
+{"accessToken":"232b006b-1f29-45e5-aa0e-3cbf4a34d95a","expire":3593,"type":"Bearer"}
+```
+
+### Get User Details
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/humans/bosse HTTP/1.1
+Authorization: Bearer 232b006b-1f29-45e5-aa0e-3cbf4a34d95a
+Accept: application/json
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+
+HTTP/1.1 200 OK
+Server: GlassFish Server Open Source Edition  5.0
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  5.0  Java/Oracle Corporation/1.8)
+Content-Type: application/json
+Content-Length: 50
+
+{"email":"bosse@stoljakten.se","userName":"bosse"}
+```
+### Authentication failures
+
+**Basic auth failure**
+The BasicAuthenticationFilter currently generate an ugly 500 error for authentication failures, will be changed to REST friendly 401 error.
+
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/token HTTP/1.1
+Authorization: Basic Ym9zc2U6c215Z2VodWsxMg==
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+HTTP/1.1 500 Internal Server Error
+Server: GlassFish Server Open Source Edition  5.0
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  5.0  Java/Oracle Corporation/1.8)
+Content-Type: application/json
+Connection: close
+Content-Length: 19
+
+{"identifier":".."}
+```
+
+**Invalid Token** Subject to change to a REST friendly 401 (ie not HTML).
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/humans/mosse HTTP/1.1
+Authorization: Bearer 232b006b-1f29-45e5-aa0e-3cbf4a34d95b
+Accept: application/json
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+
+HTTP/1.1 401 Unauthorized
+Server: GlassFish Server Open Source Edition  5.0
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  5.0  Java/Oracle Corporation/1.8)
+WWW-Authenticate: Bearer realm="stolpjakten.se"
+Content-Language: 
+Content-Type: text/html
+Content-Length: 1090
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title>GlassFish Server Open Source Edition  5.0  - Error report</title><style type="text/css"><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} H3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} BODY {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} B {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;} P {font-family:Tahoma,Arial,sans-serif;background:white;color:black;font-size:12px;}A {color : black;}HR {color : #525D76;}--></style> </head><body><h1>HTTP Status 401 - Unauthorized</h1><hr/><p><b>type</b> Status report</p><p><b>message</b>Unauthorized</p><p><b>description</b>This request requires HTTP authentication.</p><hr/><h3>GlassFish Server Open Source Edition  5.0 </h3></body></html>
+```
+
+### Authorization failures
+**Attempt to get another user (authorization fail)**
+
+This case is currently implemented in REST service logic, and is just throwing a RunTimeException - but once authorization piece is in place a 403 would be generated for these types of violations.
+```http
+GET http://localhost:8080/stolpjaktenAPI/api/humans/mosse HTTP/1.1
+Authorization: Bearer 232b006b-1f29-45e5-aa0e-3cbf4a34d95a
+Accept: application/json
+Host: localhost:8080
+Connection: Keep-Alive
+User-Agent: Apache-HttpClient/4.1.1 (java 1.5)
+
+
+HTTP/1.1 500 Internal Server Error
+Server: GlassFish Server Open Source Edition  5.0
+X-Powered-By: Servlet/3.1 JSP/2.3 (GlassFish Server Open Source Edition  5.0  Java/Oracle Corporation/1.8)
+Content-Type: application/json
+Connection: close
+Content-Length: 19
+
+{"identifier":".."}
+```
