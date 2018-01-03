@@ -68,6 +68,7 @@ public class HumansFacadeREST extends AbstractFacade<Humans> {
 The actual authentication is handled by two ContainerRequestFilters:
 * BasicAuthenticationFilter
 * TokenAuthenticationFilter
+
 Both of these filters will authenticate the user, and create user principals and store that as SecurityContext (read-only) which is later available in the REST service.
 The Token filter will additionally also store to the SecurityContext which scopes are associated to the passed in token. This is what the authorization logic will look at.
 
