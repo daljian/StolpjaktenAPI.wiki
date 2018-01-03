@@ -162,6 +162,7 @@ Prototyping Oauth.
 ```sql
 CREATE TABLE Tokens (
     Token char(36) NOT NULL,
+    UserName varchar(20) NOT NULL,
     Expires bigint unsigned,
     Password varchar(255),
     Scopes varchar(255),
