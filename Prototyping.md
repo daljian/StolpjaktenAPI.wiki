@@ -155,6 +155,19 @@ Content-Length: 314
 ```
 **Note!** The above requests do not follow the REST interface guidelines, but are just here to document the progress of the prototyping work.
 
+## Oauth 
+Prototyping Oauth.
+
+### MySQL
+```sql
+CREATE TABLE Tokens (
+    Token char(36) NOT NULL,
+    Expires bigint unsigned,
+    Password varchar(255),
+    Scopes varchar(255),
+    PRIMARY KEY (Token)
+);
+```
 
 
 
