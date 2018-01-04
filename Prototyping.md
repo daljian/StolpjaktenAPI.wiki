@@ -156,7 +156,10 @@ Content-Length: 314
 **Note!** The above requests do not follow the REST interface guidelines, but are just here to document the progress of the prototyping work.
 
 ## Oauth 
-Prototyping Oauth.
+Prototyping Oauth. 
+We are not using using _authorization code grant_ flow but instead _Resource Owner Password Credentials Grant_ flow and grant the API client all user rights for the API (StolpjaktenAPI). This means there is no real need *at this time* to use scopes - but it could be something to deal with in the future. For example, the user could create a token to be used by another user to do troubleshooting on the user account. A token with limited scope would be useful in that case. This token could for instance exclude the scope needed for social API calls (ie sending and receiving messages from others).
+
+However, since API in the long term is intended to be used by both regular users and administrators, and possibly other defined roles - the tokens will implicitly (through user) carry role information.
 
 ### MySQL
 ```sql
@@ -167,6 +170,14 @@ CREATE TABLE Tokens (
     Password varchar(255),
     Scopes varchar(255),
     PRIMARY KEY (Token)
+);
+```
+
+```sql
+CREATE TABLE RoleMappings (
+    UserName varchar(20) NOT NULL,
+    Role varchar(255) NOT NULL,
+    PRIMARY KEY (UserName,Role)
 );
 ```
 
