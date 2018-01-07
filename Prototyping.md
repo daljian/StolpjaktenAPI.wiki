@@ -10,8 +10,8 @@ Creating a table.
 CREATE TABLE Humans (
     UserName varchar(20) NOT NULL,
     Email varchar(255),
-    Password varchar(255),
-    Salt int,
+    Password varchar(255) NOT NULL,
+    Salt int NOT NULL,
     PRIMARY KEY (UserName)
 );
 ```
