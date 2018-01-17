@@ -7,11 +7,10 @@ Let's prototype a User REST endpoint written in Java, backend mySQL.
 ### MySQL
 Creating a table.
 ```sql
-CREATE TABLE Humans (
+CREATE TABLE Users (
     UserName varchar(20) NOT NULL,
     Email varchar(255),
     Password varchar(255) NOT NULL,
-    Salt int NOT NULL,
     PRIMARY KEY (UserName)
 );
 ```
